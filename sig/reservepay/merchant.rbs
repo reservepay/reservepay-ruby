@@ -361,7 +361,7 @@ module Reservepay
       def delivery: () -> ("email" | "sms")
       def recipient: () -> String
       def contact_id: () -> (String | nil)
-      def status: () -> ("queued" | "processing" | "accepted" | "failed")
+      def status: () -> ("QUEUED" | "PROCESSING" | "ACCEPTED" | "FAILED")
       def created_at: () -> (Integer | Float)
       def accepted_at: () -> (Integer | Float | nil)
     end
@@ -851,6 +851,20 @@ module Reservepay
       def payment_status: () -> (String | nil)
     end
 
+    class CommunicationDeliveryAttributes
+      def initialize: (untyped raw) -> void
+
+      def communication_delivery_id: () -> String
+      def communication_channel_id: () -> String
+      def payment_link_id: () -> String
+      def delivery: () -> ("email" | "sms")
+      def recipient: () -> String
+      def contact_id: () -> (String | nil)
+      def status: () -> ("QUEUED" | "PROCESSING" | "ACCEPTED" | "FAILED")
+      def created_at: () -> (Integer | Float)
+      def accepted_at: () -> (Integer | Float | nil)
+    end
+
     class ListPayoutActivitiesResult
       def initialize: (untyped raw) -> void
 
@@ -1276,7 +1290,7 @@ module Reservepay
       def delivery: () -> ("email" | "sms")
       def recipient: () -> String
       def contact_id: () -> (String | nil)
-      def status: () -> ("queued" | "processing" | "accepted" | "failed")
+      def status: () -> ("QUEUED" | "PROCESSING" | "ACCEPTED" | "FAILED")
       def created_at: () -> (Integer | Float)
       def accepted_at: () -> (Integer | Float | nil)
     end
@@ -1399,6 +1413,7 @@ module Reservepay
       def list_metadata: (?per_page: Integer | Float, ?after: String, ?before: String) -> TypedPage[MetadataAttributes]
       def list_monthly_billing_archives: (?per_page: Integer | Float, ?after: String, ?before: String) -> TypedPage[MonthlyBillingArchiveAttributes]
       def list_payment_activities: (payment_id: String) -> Array[PaymentActivityAttributes]
+      def list_payment_link_communication_deliveries: (payment_link_id: String, ?per_page: Integer | Float, ?after: String, ?before: String) -> TypedPage[CommunicationDeliveryAttributes]
       def list_payment_link_payments: (payment_link_id: String, ?per_page: Integer | Float, ?after: String, ?before: String) -> TypedPage[PaymentAttributes]
       def list_payment_links: (?per_page: Integer | Float, ?after: String, ?before: String) -> TypedPage[PaymentLinkAttributes]
       def list_payments: (?per_page: Integer | Float, ?after: String, ?before: String) -> TypedPage[PaymentAttributes]

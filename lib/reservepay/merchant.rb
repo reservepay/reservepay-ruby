@@ -1481,7 +1481,7 @@ module Reservepay
         @raw["contact_id"]
       end
 
-      # The current delivery status. Accepted means the provider accepted the message.
+      # The current delivery status. `ACCEPTED` means the provider accepted the message.
       def status
         @raw["status"]
       end
@@ -3392,6 +3392,58 @@ module Reservepay
 
     end
 
+    class CommunicationDeliveryAttributes
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The ID of the queued communication delivery.
+      def communication_delivery_id
+        @raw["communication_delivery_id"]
+      end
+
+      # The communication channel used for this delivery.
+      def communication_channel_id
+        @raw["communication_channel_id"]
+      end
+
+      # The payment link sent to the recipient.
+      def payment_link_id
+        @raw["payment_link_id"]
+      end
+
+      # How the message is delivered.
+      def delivery
+        @raw["delivery"]
+      end
+
+      # The email address or mobile number.
+      def recipient
+        @raw["recipient"]
+      end
+
+      # The contact matched by the recipient. Null when no contact matches.
+      def contact_id
+        @raw["contact_id"]
+      end
+
+      # The current delivery status. `ACCEPTED` means the provider accepted the message.
+      def status
+        @raw["status"]
+      end
+
+      # When the delivery was queued.
+      def created_at
+        @raw["created_at"]
+      end
+
+      # When the provider accepted the message.
+      def accepted_at
+        @raw["accepted_at"]
+      end
+
+    end
+
     class ListPayoutActivitiesResult
       def initialize(raw)
         @raw = raw
@@ -5130,7 +5182,7 @@ module Reservepay
         @raw["contact_id"]
       end
 
-      # The current delivery status. Accepted means the provider accepted the message.
+      # The current delivery status. `ACCEPTED` means the provider accepted the message.
       def status
         @raw["status"]
       end
@@ -6499,6 +6551,20 @@ module Reservepay
         args = {}
         args[:payment_id] = payment_id
         (@real_client.list_payment_activities(**args) || []).map { |item| PaymentActivityAttributes.new(item) }
+      end
+
+      # ## List communication deliveries for a payment link
+      #
+      # Returns a paginated list of the email and SMS deliveries queued by send-payment-link
+      # for a specific payment link, newest first.
+      # May raise WebFunction::BadRequestError with code NOT_FOUND - This error occurs when no payment link with the provided ID exists in your merchant account.
+      def list_payment_link_communication_deliveries(payment_link_id:, per_page: Undefined, after: Undefined, before: Undefined)
+        args = {}
+        args[:payment_link_id] = payment_link_id
+        args[:per_page] = per_page unless per_page.equal?(Undefined)
+        args[:after] = after unless after.equal?(Undefined)
+        args[:before] = before unless before.equal?(Undefined)
+        TypedPage.new(@real_client.list_payment_link_communication_deliveries(**args), CommunicationDeliveryAttributes)
       end
 
       # ## List payments for a payment link
