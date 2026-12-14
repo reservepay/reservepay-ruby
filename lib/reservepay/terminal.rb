@@ -46,6 +46,16 @@ module Reservepay
         @raw["display_name"]
       end
 
+      # The lowest payment amount, in the smallest currency unit, that any of this bank's installment plans accepts. `null` when a plan has no minimum. Hide the bank when the payment amount is below it. An amount within the range may still have no plan; `list-installment-plans` returns the exact plans.
+      def min_amount
+        @raw["min_amount"]
+      end
+
+      # The highest payment amount, in the smallest currency unit, that any of this bank's installment plans accepts. `null` when a plan has no maximum. Hide the bank when the payment amount is above it.
+      def max_amount
+        @raw["max_amount"]
+      end
+
     end
 
     class PaymentMethodAttributes
@@ -83,7 +93,7 @@ module Reservepay
         @raw["required_fields"]
       end
 
-      # The banks offering installment plans for this payment method and interest bearer. Always empty for payment methods that are not installments.
+      # The banks offering installment plans for this payment method and interest bearer, each with the payment amount range its plans accept. Always empty for payment methods that are not installments.
       def banks
         (@raw["banks"] || []).map { |item| BankAttributes.new(item) }
       end

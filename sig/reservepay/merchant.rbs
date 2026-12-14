@@ -16,6 +16,79 @@ module Reservepay
       def previous_page: () -> TypedPage[Item]?
     end
 
+    class AdjustmentAttributes
+      def initialize: (untyped raw) -> void
+
+      def label: () -> String
+      def percentage: () -> (Integer | Float)
+      def behavior: () -> ("add" | "deduct")
+      def amount: () -> (Integer | Float | nil)
+    end
+
+    class ContactInvoiceLineAttributes
+      def initialize: (untyped raw) -> void
+
+      def invoice_line_id: () -> String
+      def description: () -> String
+      def quantity: () -> (Integer | Float)
+      def unit_price: () -> (Integer | Float)
+      def amount: () -> (Integer | Float)
+    end
+
+    class ContactInvoiceTaxAttributes
+      def initialize: (untyped raw) -> void
+
+      def type: () -> ("VAT" | "WHT")
+      def rate: () -> (Integer | Float)
+      def amount: () -> (Integer | Float)
+    end
+
+    class AddContactInvoiceResult
+      def initialize: (untyped raw) -> void
+
+      def invoice_id: () -> String
+      def contact_id: () -> String
+      def number: () -> (String | nil)
+      def status: () -> ("pending" | "due" | "paid" | "cancelled")
+      def currency: () -> String
+      def due_date: () -> (String | nil)
+      def subtotal: () -> (Integer | Float)
+      def amount_before_vat: () -> (Integer | Float)
+      def amount: () -> (Integer | Float)
+      def adjustments: () -> Array[AdjustmentAttributes]
+      def billing_address: () -> (Hash[String, untyped] | nil)
+      def invoice_link_token: () -> (String | nil)
+      def auto_send: () -> bool
+      def last_sent_at: () -> (Integer | Float | nil)
+      def sent_count: () -> (Integer | Float)
+      def created_at: () -> (Integer | Float)
+      def lines: () -> Array[ContactInvoiceLineAttributes]
+      def taxes: () -> Array[ContactInvoiceTaxAttributes]
+    end
+
+    class AddContactInvoiceLineResult
+      def initialize: (untyped raw) -> void
+
+      def invoice_id: () -> String
+      def contact_id: () -> String
+      def number: () -> (String | nil)
+      def status: () -> ("pending" | "due" | "paid" | "cancelled")
+      def currency: () -> String
+      def due_date: () -> (String | nil)
+      def subtotal: () -> (Integer | Float)
+      def amount_before_vat: () -> (Integer | Float)
+      def amount: () -> (Integer | Float)
+      def adjustments: () -> Array[AdjustmentAttributes]
+      def billing_address: () -> (Hash[String, untyped] | nil)
+      def invoice_link_token: () -> (String | nil)
+      def auto_send: () -> bool
+      def last_sent_at: () -> (Integer | Float | nil)
+      def sent_count: () -> (Integer | Float)
+      def created_at: () -> (Integer | Float)
+      def lines: () -> Array[ContactInvoiceLineAttributes]
+      def taxes: () -> Array[ContactInvoiceTaxAttributes]
+    end
+
     class PaymentMethodAttributes
       def initialize: (untyped raw) -> void
 
@@ -48,7 +121,8 @@ module Reservepay
       def batch_id: () -> (String | nil)
       def payment_link_url: () -> String
       def status: () -> ("active" | "disabled" | "expired" | "paid")
-      def amount: () -> (Integer | Float)
+      def amount: () -> (Integer | Float | nil)
+      def amount_type: () -> ("merchant_entered" | "customer_entered")
       def currency: () -> String
       def interest_bearer: () -> ("customer" | "merchant" | nil)
       def description: () -> String
@@ -91,7 +165,8 @@ module Reservepay
       def batch_id: () -> (String | nil)
       def payment_link_url: () -> String
       def status: () -> ("active" | "disabled" | "expired" | "paid")
-      def amount: () -> (Integer | Float)
+      def amount: () -> (Integer | Float | nil)
+      def amount_type: () -> ("merchant_entered" | "customer_entered")
       def currency: () -> String
       def interest_bearer: () -> ("customer" | "merchant" | nil)
       def description: () -> String
@@ -103,6 +178,29 @@ module Reservepay
       def installation: () -> InstallationAttributes
       def created_at: () -> (Integer | Float)
       def deletable: () -> bool
+    end
+
+    class DuplicateContactInvoiceResult
+      def initialize: (untyped raw) -> void
+
+      def invoice_id: () -> String
+      def contact_id: () -> String
+      def number: () -> (String | nil)
+      def status: () -> ("pending" | "due" | "paid" | "cancelled")
+      def currency: () -> String
+      def due_date: () -> (String | nil)
+      def subtotal: () -> (Integer | Float)
+      def amount_before_vat: () -> (Integer | Float)
+      def amount: () -> (Integer | Float)
+      def adjustments: () -> Array[AdjustmentAttributes]
+      def billing_address: () -> (Hash[String, untyped] | nil)
+      def invoice_link_token: () -> (String | nil)
+      def auto_send: () -> bool
+      def last_sent_at: () -> (Integer | Float | nil)
+      def sent_count: () -> (Integer | Float)
+      def created_at: () -> (Integer | Float)
+      def lines: () -> Array[ContactInvoiceLineAttributes]
+      def taxes: () -> Array[ContactInvoiceTaxAttributes]
     end
 
     class BankAccountAttributes
@@ -161,7 +259,8 @@ module Reservepay
       def batch_id: () -> (String | nil)
       def payment_link_url: () -> String
       def status: () -> ("active" | "disabled" | "expired" | "paid")
-      def amount: () -> (Integer | Float)
+      def amount: () -> (Integer | Float | nil)
+      def amount_type: () -> ("merchant_entered" | "customer_entered")
       def currency: () -> String
       def interest_bearer: () -> ("customer" | "merchant" | nil)
       def description: () -> String
@@ -179,7 +278,7 @@ module Reservepay
       def initialize: (untyped raw) -> void
 
       def fee_id: () -> String
-      def kind: () -> ("bank_account_validation" | "communication" | "dispute" | "installment" | "metadata" | "payment" | "payout" | "plan" | "refund" | "virtual_account")
+      def kind: () -> ("bank_account_validation" | "communication" | "contact_invoice" | "dispute" | "installment" | "metadata" | "payment" | "payout" | "plan" | "refund" | "virtual_account")
       def parent_id: () -> String
       def billing_code: () -> String
       def unit_amount: () -> (Integer | Float)
@@ -247,6 +346,7 @@ module Reservepay
 
       def payout_id: () -> String
       def external_id: () -> (String | nil)
+      def batch_id: () -> (String | nil)
       def status: () -> ("SUCCESSFUL" | "SENT" | "PENDING" | "FAILED" | "CANCELLED" | "REQUESTED")
       def amount: () -> (Integer | Float)
       def currency: () -> String
@@ -306,6 +406,29 @@ module Reservepay
       def created_at: () -> (Integer | Float)
     end
 
+    class FinalizeContactInvoiceResult
+      def initialize: (untyped raw) -> void
+
+      def invoice_id: () -> String
+      def contact_id: () -> String
+      def number: () -> (String | nil)
+      def status: () -> ("pending" | "due" | "paid" | "cancelled")
+      def currency: () -> String
+      def due_date: () -> (String | nil)
+      def subtotal: () -> (Integer | Float)
+      def amount_before_vat: () -> (Integer | Float)
+      def amount: () -> (Integer | Float)
+      def adjustments: () -> Array[AdjustmentAttributes]
+      def billing_address: () -> (Hash[String, untyped] | nil)
+      def invoice_link_token: () -> (String | nil)
+      def auto_send: () -> bool
+      def last_sent_at: () -> (Integer | Float | nil)
+      def sent_count: () -> (Integer | Float)
+      def created_at: () -> (Integer | Float)
+      def lines: () -> Array[ContactInvoiceLineAttributes]
+      def taxes: () -> Array[ContactInvoiceTaxAttributes]
+    end
+
     class FindBankAccountResult
       def initialize: (untyped raw) -> void
 
@@ -332,6 +455,7 @@ module Reservepay
       def error_message: () -> (String | nil)
       def created_at: () -> (Integer | Float)
       def awaiting_authorization: () -> bool
+      def authorization_status: () -> ("REQUESTED" | "APPROVED" | "REJECTED" | nil)
     end
 
     class FindCardResult
@@ -364,6 +488,29 @@ module Reservepay
       def status: () -> ("QUEUED" | "PROCESSING" | "ACCEPTED" | "FAILED")
       def created_at: () -> (Integer | Float)
       def accepted_at: () -> (Integer | Float | nil)
+    end
+
+    class FindContactInvoiceResult
+      def initialize: (untyped raw) -> void
+
+      def invoice_id: () -> String
+      def contact_id: () -> String
+      def number: () -> (String | nil)
+      def status: () -> ("pending" | "due" | "paid" | "cancelled")
+      def currency: () -> String
+      def due_date: () -> (String | nil)
+      def subtotal: () -> (Integer | Float)
+      def amount_before_vat: () -> (Integer | Float)
+      def amount: () -> (Integer | Float)
+      def adjustments: () -> Array[AdjustmentAttributes]
+      def billing_address: () -> (Hash[String, untyped] | nil)
+      def invoice_link_token: () -> (String | nil)
+      def auto_send: () -> bool
+      def last_sent_at: () -> (Integer | Float | nil)
+      def sent_count: () -> (Integer | Float)
+      def created_at: () -> (Integer | Float)
+      def lines: () -> Array[ContactInvoiceLineAttributes]
+      def taxes: () -> Array[ContactInvoiceTaxAttributes]
     end
 
     class DisputeEvidenceAttributes
@@ -449,7 +596,8 @@ module Reservepay
       def name: () -> String
       def revoked: () -> bool
       def created_at: () -> (Integer | Float)
-      def permissions: () -> (Array["authorize_payout" | "manage_contacts" | "manage_developer_settings" | "manage_disputes" | "manage_payouts" | "manage_plan" | "manage_settings" | "manage_team" | "manage_terminals" | "manage_transactions" | "view_contacts" | "view_disputes" | "view_payouts" | "view_plan" | "view_settings" | "view_statements" | "view_team" | "view_transactions"])
+      def permissions: () -> (Array["authorize_payout" | "manage_contact_invoices" | "manage_contacts" | "manage_developer_settings" | "manage_disputes" | "manage_payouts" | "manage_plan" | "manage_settings" | "manage_team" | "manage_terminals" | "manage_transactions" | "view_contacts" | "view_disputes" | "view_payouts" | "view_plan" | "view_settings" | "view_statements" | "view_team" | "view_transactions"])
+      def ip_allowlist: () -> Array[String]
     end
 
     class FindPaymentResult
@@ -513,7 +661,8 @@ module Reservepay
       def batch_id: () -> (String | nil)
       def payment_link_url: () -> String
       def status: () -> ("active" | "disabled" | "expired" | "paid")
-      def amount: () -> (Integer | Float)
+      def amount: () -> (Integer | Float | nil)
+      def amount_type: () -> ("merchant_entered" | "customer_entered")
       def currency: () -> String
       def interest_bearer: () -> ("customer" | "merchant" | nil)
       def description: () -> String
@@ -532,6 +681,7 @@ module Reservepay
 
       def payout_id: () -> String
       def external_id: () -> (String | nil)
+      def batch_id: () -> (String | nil)
       def status: () -> ("SUCCESSFUL" | "SENT" | "PENDING" | "FAILED" | "CANCELLED" | "REQUESTED")
       def amount: () -> (Integer | Float)
       def currency: () -> String
@@ -674,7 +824,7 @@ module Reservepay
       def initialize: (untyped raw) -> void
 
       def created_at: () -> (Integer | Float)
-      def activity_type: () -> ("COMMUNICATION_CHANNEL_ACTIVATED" | "DISPUTE_CHALLENGED" | "DISPUTE_CONCEDED" | "DISPUTE_ESCALATED" | "INVITATION_ACCEPTED" | "PAYMENT_CANCELLED" | "PAYMENT_CAPTURED" | "PAYMENT_REVERSED" | "PAYMENT_VOIDED" | "PAYOUT_AUTHORIZED" | "PAYOUT_CREATED" | "PAYOUT_REJECTED" | "PAYOUT_REQUESTED" | "PLAN_SWITCHED" | "REFUND_CREATED" | "USER_INVITED" | "USER_REMOVED")
+      def activity_type: () -> ("COMMUNICATION_CHANNEL_ACTIVATED" | "COMMUNICATION_CHANNEL_CUSTOM_EMAIL_REQUESTED" | "DISPUTE_CHALLENGED" | "DISPUTE_CONCEDED" | "DISPUTE_ESCALATED" | "INVITATION_ACCEPTED" | "PAYMENT_CANCELLED" | "PAYMENT_CAPTURED" | "PAYMENT_REVERSED" | "PAYMENT_VOIDED" | "PAYOUT_AUTHORIZED" | "PAYOUT_CREATED" | "PAYOUT_REJECTED" | "PAYOUT_REQUESTED" | "PLAN_SWITCHED" | "REFUND_CREATED" | "USER_INVITED" | "USER_REMOVED")
       def actor_type: () -> ("USER" | "API_KEY" | "SYSTEM")
       def actor_email: () -> (String | nil)
       def actor_key_id: () -> (String | nil)
@@ -712,6 +862,7 @@ module Reservepay
       def error_message: () -> (String | nil)
       def created_at: () -> (Integer | Float)
       def awaiting_authorization: () -> bool
+      def authorization_status: () -> ("REQUESTED" | "APPROVED" | "REJECTED" | nil)
     end
 
     class CommunicationChannelAttributes
@@ -802,7 +953,8 @@ module Reservepay
       def name: () -> String
       def revoked: () -> bool
       def created_at: () -> (Integer | Float)
-      def permissions: () -> (Array["authorize_payout" | "manage_contacts" | "manage_developer_settings" | "manage_disputes" | "manage_payouts" | "manage_plan" | "manage_settings" | "manage_team" | "manage_terminals" | "manage_transactions" | "view_contacts" | "view_disputes" | "view_payouts" | "view_plan" | "view_settings" | "view_statements" | "view_team" | "view_transactions"])
+      def permissions: () -> (Array["authorize_payout" | "manage_contact_invoices" | "manage_contacts" | "manage_developer_settings" | "manage_disputes" | "manage_payouts" | "manage_plan" | "manage_settings" | "manage_team" | "manage_terminals" | "manage_transactions" | "view_contacts" | "view_disputes" | "view_payouts" | "view_plan" | "view_settings" | "view_statements" | "view_team" | "view_transactions"])
+      def ip_allowlist: () -> Array[String]
     end
 
     class MetadataAttributes
@@ -898,7 +1050,7 @@ module Reservepay
       def initialize: (untyped raw) -> void
 
       def code: () -> String
-      def category: () -> ("DISPUTE" | "INSTALLMENT" | "PLAN" | "PAYOUT" | "REFUND" | "METADATA" | "VIRTUAL_ACCOUNT" | "BANK_ACCOUNT_VALIDATION" | "COMMUNICATION" | "PAYMENT")
+      def category: () -> ("DISPUTE" | "INSTALLMENT" | "PLAN" | "PAYOUT" | "REFUND" | "CONTACT_INVOICE" | "METADATA" | "VIRTUAL_ACCOUNT" | "BANK_ACCOUNT_VALIDATION" | "COMMUNICATION" | "PAYMENT")
       def unit_price: () -> (Integer | Float | nil)
       def percentage_fee: () -> (Integer | Float | nil)
       def fee_calculation_method: () -> ("SUM" | "HIGHER_OF" | "LOWER_OF")
@@ -944,7 +1096,7 @@ module Reservepay
       def name: () -> String
       def description: () -> String
       def custom: () -> (true | false)
-      def permissions: () -> (Array["authorize_payout" | "view_team" | "view_settings" | "view_contacts" | "view_transactions" | "view_statements" | "view_payouts" | "view_plan" | "view_disputes" | "manage_team" | "manage_settings" | "manage_contacts" | "manage_transactions" | "manage_payouts" | "manage_plan" | "manage_developer_settings" | "manage_terminals" | "manage_disputes"])
+      def permissions: () -> (Array["authorize_payout" | "view_team" | "view_settings" | "view_contacts" | "view_transactions" | "view_statements" | "view_payouts" | "view_plan" | "view_disputes" | "manage_team" | "manage_settings" | "manage_contacts" | "manage_transactions" | "manage_payouts" | "manage_plan" | "manage_developer_settings" | "manage_terminals" | "manage_disputes" | "manage_contact_invoices"])
     end
 
     class StatementAttributes
@@ -1018,6 +1170,63 @@ module Reservepay
       def created_at: () -> (Integer | Float)
     end
 
+    class RemoveContactInvoiceLineResult
+      def initialize: (untyped raw) -> void
+
+      def invoice_id: () -> String
+      def contact_id: () -> String
+      def number: () -> (String | nil)
+      def status: () -> ("pending" | "due" | "paid" | "cancelled")
+      def currency: () -> String
+      def due_date: () -> (String | nil)
+      def subtotal: () -> (Integer | Float)
+      def amount_before_vat: () -> (Integer | Float)
+      def amount: () -> (Integer | Float)
+      def adjustments: () -> Array[AdjustmentAttributes]
+      def billing_address: () -> (Hash[String, untyped] | nil)
+      def invoice_link_token: () -> (String | nil)
+      def auto_send: () -> bool
+      def last_sent_at: () -> (Integer | Float | nil)
+      def sent_count: () -> (Integer | Float)
+      def created_at: () -> (Integer | Float)
+      def lines: () -> Array[ContactInvoiceLineAttributes]
+      def taxes: () -> Array[ContactInvoiceTaxAttributes]
+    end
+
+    class RequestCommunicationChannelResult
+      def initialize: (untyped raw) -> void
+
+      def communication_channel_id: () -> String
+      def delivery: () -> ("email" | "sms")
+      def email: () -> (String | nil)
+      def sender_name: () -> (String | nil)
+      def active: () -> (true | false)
+      def status: () -> ("active" | "pending_setup" | "inactive")
+    end
+
+    class ResendContactInvoiceResult
+      def initialize: (untyped raw) -> void
+
+      def invoice_id: () -> String
+      def contact_id: () -> String
+      def number: () -> (String | nil)
+      def status: () -> ("pending" | "due" | "paid" | "cancelled")
+      def currency: () -> String
+      def due_date: () -> (String | nil)
+      def subtotal: () -> (Integer | Float)
+      def amount_before_vat: () -> (Integer | Float)
+      def amount: () -> (Integer | Float)
+      def adjustments: () -> Array[AdjustmentAttributes]
+      def billing_address: () -> (Hash[String, untyped] | nil)
+      def invoice_link_token: () -> (String | nil)
+      def auto_send: () -> bool
+      def last_sent_at: () -> (Integer | Float | nil)
+      def sent_count: () -> (Integer | Float)
+      def created_at: () -> (Integer | Float)
+      def lines: () -> Array[ContactInvoiceLineAttributes]
+      def taxes: () -> Array[ContactInvoiceTaxAttributes]
+    end
+
     class RetrieveBrandingResult
       def initialize: (untyped raw) -> void
 
@@ -1074,6 +1283,7 @@ module Reservepay
       def customer_mobile: () -> (String | nil)
       def customer_name: () -> (String | nil)
       def external_id: () -> (String | nil)
+      def capture: () -> bool
       def redirect_url: () -> String
       def payment_id: () -> (String | nil)
     end
@@ -1308,6 +1518,7 @@ module Reservepay
       def customer_mobile: () -> (String | nil)
       def customer_name: () -> (String | nil)
       def external_id: () -> (String | nil)
+      def capture: () -> bool
       def redirect_url: () -> String
       def payment_id: () -> (String | nil)
     end
@@ -1320,6 +1531,52 @@ module Reservepay
       def flow: () -> String
       def category: () -> String
       def platforms: () -> (Array["WEB" | "IOS" | "ANDROID" | "TERMINAL"])
+    end
+
+    class UpdateContactInvoiceResult
+      def initialize: (untyped raw) -> void
+
+      def invoice_id: () -> String
+      def contact_id: () -> String
+      def number: () -> (String | nil)
+      def status: () -> ("pending" | "due" | "paid" | "cancelled")
+      def currency: () -> String
+      def due_date: () -> (String | nil)
+      def subtotal: () -> (Integer | Float)
+      def amount_before_vat: () -> (Integer | Float)
+      def amount: () -> (Integer | Float)
+      def adjustments: () -> Array[AdjustmentAttributes]
+      def billing_address: () -> (Hash[String, untyped] | nil)
+      def invoice_link_token: () -> (String | nil)
+      def auto_send: () -> bool
+      def last_sent_at: () -> (Integer | Float | nil)
+      def sent_count: () -> (Integer | Float)
+      def created_at: () -> (Integer | Float)
+      def lines: () -> Array[ContactInvoiceLineAttributes]
+      def taxes: () -> Array[ContactInvoiceTaxAttributes]
+    end
+
+    class UpdateContactInvoiceLineResult
+      def initialize: (untyped raw) -> void
+
+      def invoice_id: () -> String
+      def contact_id: () -> String
+      def number: () -> (String | nil)
+      def status: () -> ("pending" | "due" | "paid" | "cancelled")
+      def currency: () -> String
+      def due_date: () -> (String | nil)
+      def subtotal: () -> (Integer | Float)
+      def amount_before_vat: () -> (Integer | Float)
+      def amount: () -> (Integer | Float)
+      def adjustments: () -> Array[AdjustmentAttributes]
+      def billing_address: () -> (Hash[String, untyped] | nil)
+      def invoice_link_token: () -> (String | nil)
+      def auto_send: () -> bool
+      def last_sent_at: () -> (Integer | Float | nil)
+      def sent_count: () -> (Integer | Float)
+      def created_at: () -> (Integer | Float)
+      def lines: () -> Array[ContactInvoiceLineAttributes]
+      def taxes: () -> Array[ContactInvoiceTaxAttributes]
     end
 
     class ValidateBankAccountResult
@@ -1343,8 +1600,10 @@ module Reservepay
 
       def abort_payment_on_terminal: (terminal_id: String) -> bool
       def add_contact: (?external_id: String, ?contact_email: String, ?contact_mobile: String, ?contact_name: String, ?favorite: bool) -> String
+      def add_contact_invoice: (contact_id: String, currency: String, ?number: String, ?due_date: String, ?adjustments: Array[untyped], ?taxes: Array[untyped], ?auto_send: bool) -> AddContactInvoiceResult
+      def add_contact_invoice_line: (invoice_id: String, description: String, quantity: Integer | Float, unit_price: Integer | Float) -> AddContactInvoiceLineResult
       def add_key_person: (first_name: String, ?middle_name: String, last_name: String, ?first_name_local_language: String, ?middle_name_local_language: String, ?last_name_local_language: String, date_of_birth: String, nationality: String, type: "UBO" | "AUTHORIZED_SIGNATORY", ?percentage_of_ownership: Integer | Float, ?authorized_director: bool, ?national_id: String, ?national_id_expiry_date: String, ?national_id_without_expiry_date: bool, ?passport_number: String, ?passport_expiry_date: String, ?address_street_1: String, ?address_street_2: String, ?postal_code: String, ?city: String, ?primary_administrative_division: String, ?country: String, ?current_address_street_1: String, ?current_address_street_2: String, ?current_address_postal_code: String, ?current_address_city: String, ?current_address_primary_administrative_division: String, ?current_address_country: String, ?use_residence_registration_as_current_address: bool) -> String
-      def add_payment_link: (amount: Integer | Float, currency: String, ?interest_bearer: "customer" | "merchant", description: String, ?external_id: String, ?expires_at: Integer | Float, ?single_use: true | false, ?capture: true | false, ?send_confirmation_email: true | false, ?installation_name: String, ?installation_payment_methods: String, ?installation_email_capture: "disabled" | "optional" | "required", ?installation_mobile_capture: "disabled" | "optional" | "required", ?installation_address_capture: "disabled" | "optional" | "required") -> AddPaymentLinkResult
+      def add_payment_link: (?amount: Integer | Float, ?amount_type: "merchant_entered" | "customer_entered", currency: String, ?interest_bearer: "customer" | "merchant", description: String, ?external_id: String, ?expires_at: Integer | Float, ?single_use: true | false, ?capture: true | false, ?send_confirmation_email: true | false, ?installation_name: String, ?installation_payment_methods: String, ?installation_email_capture: "disabled" | "optional" | "required", ?installation_mobile_capture: "disabled" | "optional" | "required", ?installation_address_capture: "disabled" | "optional" | "required") -> AddPaymentLinkResult
       def add_sales_channel: (platform: "WEB" | "IOS" | "ANDROID" | "TERMINAL", ?url: String, ?demo_url: String, ?instructions: String) -> String
       def add_terminal: (name: String, ?external_id: String, ?installation_id: String, ?branch_name: String, ?kiosk_mode: bool, ?delegated_terminal_id: String) -> String
       def add_to_metadata_set: (key: String, ?path: String, value: untyped, ?version: Integer | Float, ?ttl: Integer | Float) -> bool
@@ -1364,6 +1623,7 @@ module Reservepay
       def disable_payment_link: (payment_link_id: String) -> bool
       def disable_terminal: (terminal_id: String) -> bool
       def disconnect_webhook: (webhook_id: String) -> bool
+      def duplicate_contact_invoice: (invoice_id: String) -> DuplicateContactInvoiceResult
       def enable_installation: (installation_id: String) -> bool
       def enable_payment_link: (payment_link_id: String) -> bool
       def enable_terminal: (terminal_id: String) -> bool
@@ -1374,10 +1634,12 @@ module Reservepay
       def filter_payouts: (?per_page: Integer | Float, ?page: Integer | Float, ?status: "SUCCESSFUL" | "SENT" | "PENDING" | "FAILED" | "CANCELLED" | "REQUESTED", ?created_at: String, ?paid_at: String, ?sent_at: String, ?payout_method: String, ?currency: String, ?amount: String, ?bank_code: String, ?contact_id: String, ?batch_id: String, ?terms: String) -> TypedPage[PayoutAttributes]
       def filter_terminals: (?per_page: Integer | Float, ?page: Integer | Float, ?name: String, ?branch_name: String, ?terms: String, ?created_at: String, ?connected_at: String) -> TypedPage[TerminalAttributes]
       def filter_topups: (?per_page: Integer | Float, ?page: Integer | Float, ?type: "MANUAL" | "VIRTUAL_ACCOUNT", ?virtual_account_number: String, ?amount: String, ?created_at: String, ?terms: String) -> TypedPage[TopupAttributes]
+      def finalize_contact_invoice: (invoice_id: String) -> FinalizeContactInvoiceResult
       def find_bank_account: (bank_account_id: String) -> FindBankAccountResult
       def find_batch: (batch_id: String) -> FindBatchResult
       def find_card: (?card_id: String, ?token: String) -> FindCardResult
       def find_communication_delivery: (communication_delivery_id: String) -> FindCommunicationDeliveryResult
+      def find_contact_invoice: (invoice_id: String) -> FindContactInvoiceResult
       def find_dispute: (dispute_id: String) -> FindDisputeResult
       def find_installation: (installation_id: String) -> FindInstallationResult
       def find_invoice: (invoice_id: String) -> FindInvoiceResult
@@ -1398,10 +1660,12 @@ module Reservepay
       def get_balance: () -> GetBalanceResult
       def initiate_payment_flow: (?external_id: String, amount: String, currency: String, payment_session_id: String, ?card_id: String, capture: bool, return_url: String, ?customer_id: String, ?customer_email: String, ?customer_mobile: String, ?customer_name: String, ?save_card: String, ?interest_bearer: "customer" | "merchant") -> String
       def link_bank_account: (contact_id: String, bank_code: String, number: String, name: String, country_code: String, ?primary: bool, ?external_id: String) -> String
-      def list_activity_logs: (?per_page: Integer | Float, ?after: String, ?before: String, ?activity_type: "communication_channel_activated" | "dispute" | "dispute_challenged" | "dispute_conceded" | "dispute_escalated" | "invitation_accepted" | "payment_cancelled" | "payment_captured" | "payment_reversed" | "payment_voided" | "payout" | "payout_authorized" | "payout_created" | "payout_rejected" | "payout_requested" | "plan_switched" | "refund_created" | "user_invited" | "user_removed", ?actor_email: String, ?actor_key_id: String, ?object_id: String, ?parent_id: String, ?created_at: String, ?terms: String) -> TypedPage[ActivityLogAttributes]
+      def list_activity_logs: (?per_page: Integer | Float, ?after: String, ?before: String, ?activity_type: "communication_channel_activated" | "communication_channel_custom_email_requested" | "dispute" | "dispute_challenged" | "dispute_conceded" | "dispute_escalated" | "invitation_accepted" | "payment_cancelled" | "payment_captured" | "payment_reversed" | "payment_voided" | "payout" | "payout_authorized" | "payout_created" | "payout_rejected" | "payout_requested" | "plan_switched" | "refund_created" | "user_invited" | "user_removed", ?actor_email: String, ?actor_key_id: String, ?object_id: String, ?parent_id: String, ?created_at: String, ?terms: String) -> TypedPage[ActivityLogAttributes]
       def list_api_request_logs: (?per_page: Integer | Float, ?after: String, ?before: String, ?status: 200 | 400 | 500, ?source: "API" | "DASHBOARD", ?endpoint: String, ?user_email: String, ?ip_address: String, ?created_at: String, ?terms: String) -> TypedPage[ApiRequestLogAttributes]
       def list_batches: (?type: "PAYMENT_LINK" | "PAYOUT", ?per_page: Integer | Float, ?after: String, ?before: String) -> TypedPage[BatchAttributes]
       def list_communication_channels: () -> Array[CommunicationChannelAttributes]
+      def list_contact_invoices: (?per_page: Integer | Float, ?after: String, ?before: String) -> TypedPage[untyped]
+      def list_contact_invoices_by_contact: (contact_id: String, ?per_page: Integer | Float, ?after: String, ?before: String) -> TypedPage[untyped]
       def list_contacts: (?per_page: Integer | Float, ?after: String, ?before: String) -> TypedPage[ContactAttributes]
       def list_disputes: (?per_page: Integer | Float, ?after: String, ?before: String) -> TypedPage[DisputeAttributes]
       def list_disputes_by_payment: (payment_id: String, ?per_page: Integer | Float, ?after: String, ?before: String) -> TypedPage[DisputeAttributes]
@@ -1440,6 +1704,8 @@ module Reservepay
       def refund_payment: (payment_id: String, ?amount: Integer | Float, ?external_id: String) -> String
       def remove_branding_document: (upload_id: String) -> bool
       def remove_contact: (contact_id: String) -> bool
+      def remove_contact_invoice: (invoice_id: String) -> bool
+      def remove_contact_invoice_line: (invoice_id: String, invoice_line_id: String) -> RemoveContactInvoiceLineResult
       def remove_from_metadata_set: (key: String, ?path: String, value: untyped, ?version: Integer | Float) -> bool
       def remove_in_metadata: (key: String, path: String, ?version: Integer | Float) -> bool
       def remove_installation: (installation_id: String) -> bool
@@ -1448,7 +1714,9 @@ module Reservepay
       def remove_payment_link: (payment_link_id: String) -> bool
       def remove_sales_channel: (sales_channel_id: String) -> bool
       def remove_terminal: (terminal_id: String) -> bool
+      def request_communication_channel: (email: String) -> RequestCommunicationChannelResult
       def request_payment: (?card_id: String, ?token: String, amount: String, currency: String, installation_id: String, capture: bool, ?external_id: String, ?customer_id: String, ?customer_email: String, ?customer_mobile: String, ?customer_name: String, ?save_card: String) -> String
+      def resend_contact_invoice: (invoice_id: String) -> ResendContactInvoiceResult
       def reset_terminal: (terminal_id: String) -> bool
       def resume_payment_on_terminal: (terminal_id: String, payment_id: String) -> bool
       def resume_webhook: (webhook_id: String) -> bool
@@ -1480,7 +1748,7 @@ module Reservepay
       def set_merchant_classification: (category_code: String, product_types: Array["DIGITAL_GOODS" | "PHYSICAL_GOODS" | "SERVICES"], ?expected_monthly_transaction_amount: Integer | Float, ?expected_maximum_transaction_amount: Integer | Float) -> bool
       def set_primary_bank_account: (bank_code: String, number: String, name: String, country_code: String) -> String
       def set_primary_contact_bank_account: (contact_id: String, bank_account_id: String) -> bool
-      def start_checkout: (installation_id: String, amount: String, currency: String, ?interest_bearer: "customer" | "merchant", return_url: String, ?external_id: String, ?customer_id: String, ?customer_email: String, ?customer_mobile: String, ?customer_name: String) -> StartCheckoutResult
+      def start_checkout: (installation_id: String, amount: String, currency: String, ?interest_bearer: "customer" | "merchant", ?capture: true | false, return_url: String, ?external_id: String, ?customer_id: String, ?customer_email: String, ?customer_mobile: String, ?customer_name: String) -> StartCheckoutResult
       def start_payment_on_terminal: (?external_id: String, terminal_id: String, amount: Integer | Float, currency: String, payment_method: String, ?capture: bool) -> bool
       def subscribe_to_topics: (email: String, language: "en" | "th", notification_topic_ids: Array[untyped]) -> bool
       def supported_payment_methods: () -> Array[SupportedPaymentMethodsResult]
@@ -1493,8 +1761,10 @@ module Reservepay
       def update_branding: (?primary_color: String, ?secondary_color: String, ?sidebar_color: String, ?sidebar_background_type: "color" | "image", ?tile_sidebar_image: bool, ?hide_logo: bool, ?shop_name_font_family: String, ?shop_name_font_variant: "Thin" | "ExtraLight" | "Light" | "Regular" | "Medium" | "SemiBold" | "Bold" | "ExtraBold" | "Black", ?heading_font_family: String, ?heading_font_variant: "Thin" | "ExtraLight" | "Light" | "Regular" | "Medium" | "SemiBold" | "Bold" | "ExtraBold" | "Black", ?body_font_family: String, ?body_font_variant: "Thin" | "ExtraLight" | "Light" | "Regular" | "Medium" | "SemiBold" | "Bold" | "ExtraBold" | "Black", ?use_iso_code: bool, ?hide_non_significant_zeros: bool, ?show_amount_in_button: bool, ?symbol_placement: "use_default" | "before_amount" | "after_amount", ?default_button_text: String, ?button_shape: "rounded_none" | "rounded_full" | "rounded_xs" | "rounded_sm" | "rounded_md" | "rounded_lg" | "rounded_xl") -> bool
       def update_business_details: (?partial_update: bool, legal_name: String, registration_number: String, ?registration_date: String, address_street_1: String, ?address_street_2: String, postal_code: String, city: String, country: String, primary_administrative_division: String, ?operation_address_street_1: String, ?operation_address_street_2: String, ?operation_address_postal_code: String, ?operation_address_city: String, ?operation_address_country: String, ?operation_address_primary_administrative_division: String, ?use_business_registration_as_operation_address: bool, branch: String, legal_structure: "PRIVATE_LIMITED_COMPANY" | "PUBLIC_LIMITED_COMPANY" | "LIMITED_PARTNERSHIP" | "REGISTERED_ORDINARY_PARTNERSHIP" | "ORDINARY_PARTNERSHIP" | "GOVERNMENT_AGENCY" | "FOUNDATION" | "ASSOCIATION" | "COOPERATIVE" | "CHAMBER_OF_COMMERCE" | "SCHOOL_OR_UNIVERSITY" | "PLACE_OF_WORSHIP" | "FOREIGN_COMPANY", kym_contact_person: String, kym_contact_phone: String) -> bool
       def update_contact: (contact_id: String, ?contact_email: String, ?contact_mobile: String, ?contact_name: String, ?favorite: bool) -> bool
+      def update_contact_invoice: (invoice_id: String, ?currency: String, ?number: String, ?due_date: String, ?adjustments: Array[untyped], ?taxes: Array[untyped], ?auto_send: bool) -> UpdateContactInvoiceResult
+      def update_contact_invoice_line: (invoice_id: String, invoice_line_id: String, ?description: String, ?quantity: Integer | Float, ?unit_price: Integer | Float) -> UpdateContactInvoiceLineResult
       def update_individual_details: (?partial_update: bool, first_name: String, ?middle_name: String, last_name: String, ?first_name_local_language: String, ?middle_name_local_language: String, ?last_name_local_language: String, nationality: String, national_id: String, national_id_expiry_date: String, ?national_id_without_expiry_date: bool, ?thai_national_id_laser_code: String, phone: String, date_of_birth: String, address_street_1: String, ?address_street_2: String, postal_code: String, city: String, country: String, primary_administrative_division: String, ?operation_address_street_1: String, ?operation_address_street_2: String, ?operation_address_postal_code: String, ?operation_address_city: String, ?operation_address_country: String, ?operation_address_primary_administrative_division: String, ?current_address_street_1: String, ?current_address_street_2: String, ?current_address_postal_code: String, ?current_address_city: String, ?current_address_country: String, ?current_address_primary_administrative_division: String, ?use_residence_registration_as_current_address: bool, ?use_residence_registration_as_operation_address: bool) -> bool
-      def update_key: (key_id: String, name: String) -> bool
+      def update_key: (key_id: String, name: String, ?ip_allowlist: Array[untyped]) -> bool
       def update_key_person: (key_person_id: String, first_name: String, ?middle_name: String, last_name: String, ?first_name_local_language: String, ?middle_name_local_language: String, ?last_name_local_language: String, date_of_birth: String, nationality: String, type: "UBO" | "AUTHORIZED_SIGNATORY", ?percentage_of_ownership: Integer | Float, ?authorized_director: bool, ?national_id: String, ?national_id_expiry_date: String, ?national_id_without_expiry_date: bool, ?passport_number: String, ?passport_expiry_date: String, ?address_street_1: String, ?address_street_2: String, ?postal_code: String, ?city: String, ?primary_administrative_division: String, ?country: String, ?current_address_street_1: String, ?current_address_street_2: String, ?current_address_postal_code: String, ?current_address_city: String, ?current_address_primary_administrative_division: String, ?current_address_country: String, ?use_residence_registration_as_current_address: bool) -> bool
       def update_merchant_settings: (?preferred_communication_language: "en" | "th", ?payout_contact_authorization_required: bool, ?payout_allow_self_authorization: bool, ?payout_skip_authorization_for_api_key: bool) -> bool
       def update_sales_channel: (sales_channel_id: String, ?url: String, ?demo_url: String, ?instructions: String) -> bool

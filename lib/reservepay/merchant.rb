@@ -72,6 +72,281 @@ module Reservepay
       end
     end
 
+    class AdjustmentAttributes
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The label or description of the adjustment.
+      def label
+        @raw["label"]
+      end
+
+      # The percentage value of the adjustment.
+      def percentage
+        @raw["percentage"]
+      end
+
+      # Whether the adjustment is added to or deducted from the amount.
+      def behavior
+        @raw["behavior"]
+      end
+
+      # The calculated amount of the adjustment in subunits.
+      def amount
+        @raw["amount"]
+      end
+
+    end
+
+    class ContactInvoiceLineAttributes
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The unique identifier for the line item.
+      def invoice_line_id
+        @raw["invoice_line_id"]
+      end
+
+      # The description of the line item.
+      def description
+        @raw["description"]
+      end
+
+      # The quantity of the line item.
+      def quantity
+        @raw["quantity"]
+      end
+
+      # The unit price of the line item in subunits.
+      def unit_price
+        @raw["unit_price"]
+      end
+
+      # The total amount for this line item in subunits.
+      def amount
+        @raw["amount"]
+      end
+
+    end
+
+    class ContactInvoiceTaxAttributes
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The supported tax type.
+      def type
+        @raw["type"]
+      end
+
+      # The tax rate in percentage.
+      def rate
+        @raw["rate"]
+      end
+
+      # The calculated tax amount in subunits.
+      def amount
+        @raw["amount"]
+      end
+
+    end
+
+    class AddContactInvoiceResult
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The unique identifier for the contact invoice.
+      def invoice_id
+        @raw["invoice_id"]
+      end
+
+      # The ID of the contact associated with this invoice.
+      def contact_id
+        @raw["contact_id"]
+      end
+
+      # The manual invoice number.
+      def number
+        @raw["number"]
+      end
+
+      # The current status of the invoice.
+      def status
+        @raw["status"]
+      end
+
+      # The 3-letter ISO currency code (e.g., 'THB').
+      def currency
+        @raw["currency"]
+      end
+
+      # The date when the invoice is due in ISO 8601 format.
+      def due_date
+        @raw["due_date"]
+      end
+
+      # The sum of all line items before adjustments and taxes, in subunits.
+      def subtotal
+        @raw["subtotal"]
+      end
+
+      # The amount after sequential adjustments but before parallel taxes, in subunits.
+      def amount_before_vat
+        @raw["amount_before_vat"]
+      end
+
+      # The total amount to be paid, in subunits.
+      def amount
+        @raw["amount"]
+      end
+
+      # The sequential adjustments applied to the subtotal.
+      def adjustments
+        (@raw["adjustments"] || []).map { |item| AdjustmentAttributes.new(item) }
+      end
+
+      # The snapshotted billing address (available after finalization).
+      def billing_address
+        @raw["billing_address"]
+      end
+
+      # The token for the hosted invoice page (available after finalization).
+      def invoice_link_token
+        @raw["invoice_link_token"]
+      end
+
+      # Whether to automatically send the invoice upon finalization.
+      def auto_send
+        @raw["auto_send"]
+      end
+
+      # When the invoice was last sent (Unix timestamp).
+      def last_sent_at
+        @raw["last_sent_at"]
+      end
+
+      # How many times the invoice has been sent.
+      def sent_count
+        @raw["sent_count"]
+      end
+
+      # The creation timestamp (Unix timestamp).
+      def created_at
+        @raw["created_at"]
+      end
+
+      # The line items associated with this invoice.
+      def lines
+        (@raw["lines"] || []).map { |item| ContactInvoiceLineAttributes.new(item) }
+      end
+
+      # The parallel taxes applied to this invoice.
+      def taxes
+        (@raw["taxes"] || []).map { |item| ContactInvoiceTaxAttributes.new(item) }
+      end
+
+    end
+
+    class AddContactInvoiceLineResult
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The unique identifier for the contact invoice.
+      def invoice_id
+        @raw["invoice_id"]
+      end
+
+      # The ID of the contact associated with this invoice.
+      def contact_id
+        @raw["contact_id"]
+      end
+
+      # The manual invoice number.
+      def number
+        @raw["number"]
+      end
+
+      # The current status of the invoice.
+      def status
+        @raw["status"]
+      end
+
+      # The 3-letter ISO currency code (e.g., 'THB').
+      def currency
+        @raw["currency"]
+      end
+
+      # The date when the invoice is due in ISO 8601 format.
+      def due_date
+        @raw["due_date"]
+      end
+
+      # The sum of all line items before adjustments and taxes, in subunits.
+      def subtotal
+        @raw["subtotal"]
+      end
+
+      # The amount after sequential adjustments but before parallel taxes, in subunits.
+      def amount_before_vat
+        @raw["amount_before_vat"]
+      end
+
+      # The total amount to be paid, in subunits.
+      def amount
+        @raw["amount"]
+      end
+
+      # The sequential adjustments applied to the subtotal.
+      def adjustments
+        (@raw["adjustments"] || []).map { |item| AdjustmentAttributes.new(item) }
+      end
+
+      # The snapshotted billing address (available after finalization).
+      def billing_address
+        @raw["billing_address"]
+      end
+
+      # The token for the hosted invoice page (available after finalization).
+      def invoice_link_token
+        @raw["invoice_link_token"]
+      end
+
+      # Whether to automatically send the invoice upon finalization.
+      def auto_send
+        @raw["auto_send"]
+      end
+
+      # When the invoice was last sent (Unix timestamp).
+      def last_sent_at
+        @raw["last_sent_at"]
+      end
+
+      # How many times the invoice has been sent.
+      def sent_count
+        @raw["sent_count"]
+      end
+
+      # The creation timestamp (Unix timestamp).
+      def created_at
+        @raw["created_at"]
+      end
+
+      # The line items associated with this invoice.
+      def lines
+        (@raw["lines"] || []).map { |item| ContactInvoiceLineAttributes.new(item) }
+      end
+
+      # The parallel taxes applied to this invoice.
+      def taxes
+        (@raw["taxes"] || []).map { |item| ContactInvoiceTaxAttributes.new(item) }
+      end
+
+    end
+
     class PaymentMethodAttributes
       def initialize(raw)
         @raw = raw
@@ -186,9 +461,14 @@ module Reservepay
         @raw["status"]
       end
 
-      # The amount of the payment link in subunits.
+      # The amount of the payment link in subunits. Null when `amount_type` is `customer_entered`.
       def amount
         @raw["amount"]
+      end
+
+      # Who enters the amount: `merchant_entered` (set on the link) or `customer_entered` (entered on the checkout page).
+      def amount_type
+        @raw["amount_type"]
       end
 
       # The 3-letter ISO currency code.
@@ -365,9 +645,14 @@ module Reservepay
         @raw["status"]
       end
 
-      # The amount of the payment link in subunits.
+      # The amount of the payment link in subunits. Null when `amount_type` is `customer_entered`.
       def amount
         @raw["amount"]
+      end
+
+      # Who enters the amount: `merchant_entered` (set on the link) or `customer_entered` (entered on the checkout page).
+      def amount_type
+        @raw["amount_type"]
       end
 
       # The 3-letter ISO currency code.
@@ -423,6 +708,103 @@ module Reservepay
       # If true, the payment link has no associated payments and can be removed.
       def deletable
         @raw["deletable"]
+      end
+
+    end
+
+    class DuplicateContactInvoiceResult
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The unique identifier for the contact invoice.
+      def invoice_id
+        @raw["invoice_id"]
+      end
+
+      # The ID of the contact associated with this invoice.
+      def contact_id
+        @raw["contact_id"]
+      end
+
+      # The manual invoice number.
+      def number
+        @raw["number"]
+      end
+
+      # The current status of the invoice.
+      def status
+        @raw["status"]
+      end
+
+      # The 3-letter ISO currency code (e.g., 'THB').
+      def currency
+        @raw["currency"]
+      end
+
+      # The date when the invoice is due in ISO 8601 format.
+      def due_date
+        @raw["due_date"]
+      end
+
+      # The sum of all line items before adjustments and taxes, in subunits.
+      def subtotal
+        @raw["subtotal"]
+      end
+
+      # The amount after sequential adjustments but before parallel taxes, in subunits.
+      def amount_before_vat
+        @raw["amount_before_vat"]
+      end
+
+      # The total amount to be paid, in subunits.
+      def amount
+        @raw["amount"]
+      end
+
+      # The sequential adjustments applied to the subtotal.
+      def adjustments
+        (@raw["adjustments"] || []).map { |item| AdjustmentAttributes.new(item) }
+      end
+
+      # The snapshotted billing address (available after finalization).
+      def billing_address
+        @raw["billing_address"]
+      end
+
+      # The token for the hosted invoice page (available after finalization).
+      def invoice_link_token
+        @raw["invoice_link_token"]
+      end
+
+      # Whether to automatically send the invoice upon finalization.
+      def auto_send
+        @raw["auto_send"]
+      end
+
+      # When the invoice was last sent (Unix timestamp).
+      def last_sent_at
+        @raw["last_sent_at"]
+      end
+
+      # How many times the invoice has been sent.
+      def sent_count
+        @raw["sent_count"]
+      end
+
+      # The creation timestamp (Unix timestamp).
+      def created_at
+        @raw["created_at"]
+      end
+
+      # The line items associated with this invoice.
+      def lines
+        (@raw["lines"] || []).map { |item| ContactInvoiceLineAttributes.new(item) }
+      end
+
+      # The parallel taxes applied to this invoice.
+      def taxes
+        (@raw["taxes"] || []).map { |item| ContactInvoiceTaxAttributes.new(item) }
       end
 
     end
@@ -643,9 +1025,14 @@ module Reservepay
         @raw["status"]
       end
 
-      # The amount of the payment link in subunits.
+      # The amount of the payment link in subunits. Null when `amount_type` is `customer_entered`.
       def amount
         @raw["amount"]
+      end
+
+      # Who enters the amount: `merchant_entered` (set on the link) or `customer_entered` (entered on the checkout page).
+      def amount_type
+        @raw["amount_type"]
       end
 
       # The 3-letter ISO currency code.
@@ -1019,6 +1406,11 @@ module Reservepay
         @raw["external_id"]
       end
 
+      # The ID of the batch that created this payout, if any.
+      def batch_id
+        @raw["batch_id"]
+      end
+
       # The current status of the payout.
       def status
         @raw["status"]
@@ -1270,6 +1662,103 @@ module Reservepay
 
     end
 
+    class FinalizeContactInvoiceResult
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The unique identifier for the contact invoice.
+      def invoice_id
+        @raw["invoice_id"]
+      end
+
+      # The ID of the contact associated with this invoice.
+      def contact_id
+        @raw["contact_id"]
+      end
+
+      # The manual invoice number.
+      def number
+        @raw["number"]
+      end
+
+      # The current status of the invoice.
+      def status
+        @raw["status"]
+      end
+
+      # The 3-letter ISO currency code (e.g., 'THB').
+      def currency
+        @raw["currency"]
+      end
+
+      # The date when the invoice is due in ISO 8601 format.
+      def due_date
+        @raw["due_date"]
+      end
+
+      # The sum of all line items before adjustments and taxes, in subunits.
+      def subtotal
+        @raw["subtotal"]
+      end
+
+      # The amount after sequential adjustments but before parallel taxes, in subunits.
+      def amount_before_vat
+        @raw["amount_before_vat"]
+      end
+
+      # The total amount to be paid, in subunits.
+      def amount
+        @raw["amount"]
+      end
+
+      # The sequential adjustments applied to the subtotal.
+      def adjustments
+        (@raw["adjustments"] || []).map { |item| AdjustmentAttributes.new(item) }
+      end
+
+      # The snapshotted billing address (available after finalization).
+      def billing_address
+        @raw["billing_address"]
+      end
+
+      # The token for the hosted invoice page (available after finalization).
+      def invoice_link_token
+        @raw["invoice_link_token"]
+      end
+
+      # Whether to automatically send the invoice upon finalization.
+      def auto_send
+        @raw["auto_send"]
+      end
+
+      # When the invoice was last sent (Unix timestamp).
+      def last_sent_at
+        @raw["last_sent_at"]
+      end
+
+      # How many times the invoice has been sent.
+      def sent_count
+        @raw["sent_count"]
+      end
+
+      # The creation timestamp (Unix timestamp).
+      def created_at
+        @raw["created_at"]
+      end
+
+      # The line items associated with this invoice.
+      def lines
+        (@raw["lines"] || []).map { |item| ContactInvoiceLineAttributes.new(item) }
+      end
+
+      # The parallel taxes applied to this invoice.
+      def taxes
+        (@raw["taxes"] || []).map { |item| ContactInvoiceTaxAttributes.new(item) }
+      end
+
+    end
+
     class FindBankAccountResult
       def initialize(raw)
         @raw = raw
@@ -1370,6 +1859,11 @@ module Reservepay
       # True when any payout in this batch is still in the requested state.
       def awaiting_authorization
         @raw["awaiting_authorization"]
+      end
+
+      # Where approval of this batch's payouts stands. `REQUESTED` while any payout awaits a decision. Once none does, `APPROVED` when at least one payout was approved (a batch with both outcomes counts as approved), otherwise `REJECTED`. Null when no payout in the batch needed approval.
+      def authorization_status
+        @raw["authorization_status"]
       end
 
     end
@@ -1494,6 +1988,103 @@ module Reservepay
       # When the provider accepted the message.
       def accepted_at
         @raw["accepted_at"]
+      end
+
+    end
+
+    class FindContactInvoiceResult
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The unique identifier for the contact invoice.
+      def invoice_id
+        @raw["invoice_id"]
+      end
+
+      # The ID of the contact associated with this invoice.
+      def contact_id
+        @raw["contact_id"]
+      end
+
+      # The manual invoice number.
+      def number
+        @raw["number"]
+      end
+
+      # The current status of the invoice.
+      def status
+        @raw["status"]
+      end
+
+      # The 3-letter ISO currency code (e.g., 'THB').
+      def currency
+        @raw["currency"]
+      end
+
+      # The date when the invoice is due in ISO 8601 format.
+      def due_date
+        @raw["due_date"]
+      end
+
+      # The sum of all line items before adjustments and taxes, in subunits.
+      def subtotal
+        @raw["subtotal"]
+      end
+
+      # The amount after sequential adjustments but before parallel taxes, in subunits.
+      def amount_before_vat
+        @raw["amount_before_vat"]
+      end
+
+      # The total amount to be paid, in subunits.
+      def amount
+        @raw["amount"]
+      end
+
+      # The sequential adjustments applied to the subtotal.
+      def adjustments
+        (@raw["adjustments"] || []).map { |item| AdjustmentAttributes.new(item) }
+      end
+
+      # The snapshotted billing address (available after finalization).
+      def billing_address
+        @raw["billing_address"]
+      end
+
+      # The token for the hosted invoice page (available after finalization).
+      def invoice_link_token
+        @raw["invoice_link_token"]
+      end
+
+      # Whether to automatically send the invoice upon finalization.
+      def auto_send
+        @raw["auto_send"]
+      end
+
+      # When the invoice was last sent (Unix timestamp).
+      def last_sent_at
+        @raw["last_sent_at"]
+      end
+
+      # How many times the invoice has been sent.
+      def sent_count
+        @raw["sent_count"]
+      end
+
+      # The creation timestamp (Unix timestamp).
+      def created_at
+        @raw["created_at"]
+      end
+
+      # The line items associated with this invoice.
+      def lines
+        (@raw["lines"] || []).map { |item| ContactInvoiceLineAttributes.new(item) }
+      end
+
+      # The parallel taxes applied to this invoice.
+      def taxes
+        (@raw["taxes"] || []).map { |item| ContactInvoiceTaxAttributes.new(item) }
       end
 
     end
@@ -1836,6 +2427,11 @@ module Reservepay
         @raw["permissions"]
       end
 
+      # IPv4 CIDR ranges the key may be used from. If empty, the key can be used from any IP address.
+      def ip_allowlist
+        @raw["ip_allowlist"]
+      end
+
     end
 
     class FindPaymentResult
@@ -2115,9 +2711,14 @@ module Reservepay
         @raw["status"]
       end
 
-      # The amount of the payment link in subunits.
+      # The amount of the payment link in subunits. Null when `amount_type` is `customer_entered`.
       def amount
         @raw["amount"]
+      end
+
+      # Who enters the amount: `merchant_entered` (set on the link) or `customer_entered` (entered on the checkout page).
+      def amount_type
+        @raw["amount_type"]
       end
 
       # The 3-letter ISO currency code.
@@ -2190,6 +2791,11 @@ module Reservepay
       # The external ID of the payout.
       def external_id
         @raw["external_id"]
+      end
+
+      # The ID of the batch that created this payout, if any.
+      def batch_id
+        @raw["batch_id"]
       end
 
       # The current status of the payout.
@@ -2712,6 +3318,7 @@ module Reservepay
       #
       # #### Individual Activities
       # * `communication_channel_activated`: A communication channel became active
+      # * `communication_channel_custom_email_requested`: A merchant requested a custom email sender
       # * `dispute_challenged`: The dispute is being challenged by the merchant.
       # * `dispute_conceded`: The merchant has conceded the dispute.
       # * `dispute_escalated`: The dispute has been escalated to the provider.
@@ -2881,6 +3488,11 @@ module Reservepay
         @raw["awaiting_authorization"]
       end
 
+      # Where approval of this batch's payouts stands. `REQUESTED` while any payout awaits a decision. Once none does, `APPROVED` when at least one payout was approved (a batch with both outcomes counts as approved), otherwise `REJECTED`. Null when no payout in the batch needed approval.
+      def authorization_status
+        @raw["authorization_status"]
+      end
+
     end
 
     class CommunicationChannelAttributes
@@ -2908,7 +3520,7 @@ module Reservepay
         @raw["sender_name"]
       end
 
-      # Whether this channel is the active channel for its delivery.
+      # Whether this channel can be used to send. A merchant can have a default and a custom email channel active at the same time.
       def active
         @raw["active"]
       end
@@ -3208,6 +3820,11 @@ module Reservepay
       # Permission tokens granted to this key.
       def permissions
         @raw["permissions"]
+      end
+
+      # IPv4 CIDR ranges the key may be used from. If empty, the key can be used from any IP address.
+      def ip_allowlist
+        @raw["ip_allowlist"]
       end
 
     end
@@ -4024,6 +4641,237 @@ module Reservepay
 
     end
 
+    class RemoveContactInvoiceLineResult
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The unique identifier for the contact invoice.
+      def invoice_id
+        @raw["invoice_id"]
+      end
+
+      # The ID of the contact associated with this invoice.
+      def contact_id
+        @raw["contact_id"]
+      end
+
+      # The manual invoice number.
+      def number
+        @raw["number"]
+      end
+
+      # The current status of the invoice.
+      def status
+        @raw["status"]
+      end
+
+      # The 3-letter ISO currency code (e.g., 'THB').
+      def currency
+        @raw["currency"]
+      end
+
+      # The date when the invoice is due in ISO 8601 format.
+      def due_date
+        @raw["due_date"]
+      end
+
+      # The sum of all line items before adjustments and taxes, in subunits.
+      def subtotal
+        @raw["subtotal"]
+      end
+
+      # The amount after sequential adjustments but before parallel taxes, in subunits.
+      def amount_before_vat
+        @raw["amount_before_vat"]
+      end
+
+      # The total amount to be paid, in subunits.
+      def amount
+        @raw["amount"]
+      end
+
+      # The sequential adjustments applied to the subtotal.
+      def adjustments
+        (@raw["adjustments"] || []).map { |item| AdjustmentAttributes.new(item) }
+      end
+
+      # The snapshotted billing address (available after finalization).
+      def billing_address
+        @raw["billing_address"]
+      end
+
+      # The token for the hosted invoice page (available after finalization).
+      def invoice_link_token
+        @raw["invoice_link_token"]
+      end
+
+      # Whether to automatically send the invoice upon finalization.
+      def auto_send
+        @raw["auto_send"]
+      end
+
+      # When the invoice was last sent (Unix timestamp).
+      def last_sent_at
+        @raw["last_sent_at"]
+      end
+
+      # How many times the invoice has been sent.
+      def sent_count
+        @raw["sent_count"]
+      end
+
+      # The creation timestamp (Unix timestamp).
+      def created_at
+        @raw["created_at"]
+      end
+
+      # The line items associated with this invoice.
+      def lines
+        (@raw["lines"] || []).map { |item| ContactInvoiceLineAttributes.new(item) }
+      end
+
+      # The parallel taxes applied to this invoice.
+      def taxes
+        (@raw["taxes"] || []).map { |item| ContactInvoiceTaxAttributes.new(item) }
+      end
+
+    end
+
+    class RequestCommunicationChannelResult
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The ID of the communication channel.
+      def communication_channel_id
+        @raw["communication_channel_id"]
+      end
+
+      # How messages are delivered on this channel.
+      def delivery
+        @raw["delivery"]
+      end
+
+      # The from-address for an email channel. Null for SMS.
+      def email
+        @raw["email"]
+      end
+
+      # The sender name for an SMS channel. Null for email.
+      def sender_name
+        @raw["sender_name"]
+      end
+
+      # Whether this channel can be used to send. A merchant can have a default and a custom email channel active at the same time.
+      def active
+        @raw["active"]
+      end
+
+      # The channel status. Custom email stays `pending_setup` until setup is confirmed.
+      def status
+        @raw["status"]
+      end
+
+    end
+
+    class ResendContactInvoiceResult
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The unique identifier for the contact invoice.
+      def invoice_id
+        @raw["invoice_id"]
+      end
+
+      # The ID of the contact associated with this invoice.
+      def contact_id
+        @raw["contact_id"]
+      end
+
+      # The manual invoice number.
+      def number
+        @raw["number"]
+      end
+
+      # The current status of the invoice.
+      def status
+        @raw["status"]
+      end
+
+      # The 3-letter ISO currency code (e.g., 'THB').
+      def currency
+        @raw["currency"]
+      end
+
+      # The date when the invoice is due in ISO 8601 format.
+      def due_date
+        @raw["due_date"]
+      end
+
+      # The sum of all line items before adjustments and taxes, in subunits.
+      def subtotal
+        @raw["subtotal"]
+      end
+
+      # The amount after sequential adjustments but before parallel taxes, in subunits.
+      def amount_before_vat
+        @raw["amount_before_vat"]
+      end
+
+      # The total amount to be paid, in subunits.
+      def amount
+        @raw["amount"]
+      end
+
+      # The sequential adjustments applied to the subtotal.
+      def adjustments
+        (@raw["adjustments"] || []).map { |item| AdjustmentAttributes.new(item) }
+      end
+
+      # The snapshotted billing address (available after finalization).
+      def billing_address
+        @raw["billing_address"]
+      end
+
+      # The token for the hosted invoice page (available after finalization).
+      def invoice_link_token
+        @raw["invoice_link_token"]
+      end
+
+      # Whether to automatically send the invoice upon finalization.
+      def auto_send
+        @raw["auto_send"]
+      end
+
+      # When the invoice was last sent (Unix timestamp).
+      def last_sent_at
+        @raw["last_sent_at"]
+      end
+
+      # How many times the invoice has been sent.
+      def sent_count
+        @raw["sent_count"]
+      end
+
+      # The creation timestamp (Unix timestamp).
+      def created_at
+        @raw["created_at"]
+      end
+
+      # The line items associated with this invoice.
+      def lines
+        (@raw["lines"] || []).map { |item| ContactInvoiceLineAttributes.new(item) }
+      end
+
+      # The parallel taxes applied to this invoice.
+      def taxes
+        (@raw["taxes"] || []).map { |item| ContactInvoiceTaxAttributes.new(item) }
+      end
+
+    end
+
     class RetrieveBrandingResult
       def initialize(raw)
         @raw = raw
@@ -4256,6 +5104,11 @@ module Reservepay
       # The merchant's internal reference for this checkout. Copied onto the payment when the customer pays.
       def external_id
         @raw["external_id"]
+      end
+
+      # Whether the payment from this checkout is captured automatically. Installments and other payment methods that do not support authorization are always captured.
+      def capture
+        @raw["capture"]
       end
 
       # The URL where the customer will be redirected to make payment
@@ -5254,6 +6107,11 @@ module Reservepay
         @raw["external_id"]
       end
 
+      # Whether the payment from this checkout is captured automatically. Installments and other payment methods that do not support authorization are always captured.
+      def capture
+        @raw["capture"]
+      end
+
       # The URL where the customer will be redirected to make payment
       def redirect_url
         @raw["redirect_url"]
@@ -5294,6 +6152,200 @@ module Reservepay
       # The platforms on which the payment method is available.
       def platforms
         @raw["platforms"]
+      end
+
+    end
+
+    class UpdateContactInvoiceResult
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The unique identifier for the contact invoice.
+      def invoice_id
+        @raw["invoice_id"]
+      end
+
+      # The ID of the contact associated with this invoice.
+      def contact_id
+        @raw["contact_id"]
+      end
+
+      # The manual invoice number.
+      def number
+        @raw["number"]
+      end
+
+      # The current status of the invoice.
+      def status
+        @raw["status"]
+      end
+
+      # The 3-letter ISO currency code (e.g., 'THB').
+      def currency
+        @raw["currency"]
+      end
+
+      # The date when the invoice is due in ISO 8601 format.
+      def due_date
+        @raw["due_date"]
+      end
+
+      # The sum of all line items before adjustments and taxes, in subunits.
+      def subtotal
+        @raw["subtotal"]
+      end
+
+      # The amount after sequential adjustments but before parallel taxes, in subunits.
+      def amount_before_vat
+        @raw["amount_before_vat"]
+      end
+
+      # The total amount to be paid, in subunits.
+      def amount
+        @raw["amount"]
+      end
+
+      # The sequential adjustments applied to the subtotal.
+      def adjustments
+        (@raw["adjustments"] || []).map { |item| AdjustmentAttributes.new(item) }
+      end
+
+      # The snapshotted billing address (available after finalization).
+      def billing_address
+        @raw["billing_address"]
+      end
+
+      # The token for the hosted invoice page (available after finalization).
+      def invoice_link_token
+        @raw["invoice_link_token"]
+      end
+
+      # Whether to automatically send the invoice upon finalization.
+      def auto_send
+        @raw["auto_send"]
+      end
+
+      # When the invoice was last sent (Unix timestamp).
+      def last_sent_at
+        @raw["last_sent_at"]
+      end
+
+      # How many times the invoice has been sent.
+      def sent_count
+        @raw["sent_count"]
+      end
+
+      # The creation timestamp (Unix timestamp).
+      def created_at
+        @raw["created_at"]
+      end
+
+      # The line items associated with this invoice.
+      def lines
+        (@raw["lines"] || []).map { |item| ContactInvoiceLineAttributes.new(item) }
+      end
+
+      # The parallel taxes applied to this invoice.
+      def taxes
+        (@raw["taxes"] || []).map { |item| ContactInvoiceTaxAttributes.new(item) }
+      end
+
+    end
+
+    class UpdateContactInvoiceLineResult
+      def initialize(raw)
+        @raw = raw
+      end
+
+      # The unique identifier for the contact invoice.
+      def invoice_id
+        @raw["invoice_id"]
+      end
+
+      # The ID of the contact associated with this invoice.
+      def contact_id
+        @raw["contact_id"]
+      end
+
+      # The manual invoice number.
+      def number
+        @raw["number"]
+      end
+
+      # The current status of the invoice.
+      def status
+        @raw["status"]
+      end
+
+      # The 3-letter ISO currency code (e.g., 'THB').
+      def currency
+        @raw["currency"]
+      end
+
+      # The date when the invoice is due in ISO 8601 format.
+      def due_date
+        @raw["due_date"]
+      end
+
+      # The sum of all line items before adjustments and taxes, in subunits.
+      def subtotal
+        @raw["subtotal"]
+      end
+
+      # The amount after sequential adjustments but before parallel taxes, in subunits.
+      def amount_before_vat
+        @raw["amount_before_vat"]
+      end
+
+      # The total amount to be paid, in subunits.
+      def amount
+        @raw["amount"]
+      end
+
+      # The sequential adjustments applied to the subtotal.
+      def adjustments
+        (@raw["adjustments"] || []).map { |item| AdjustmentAttributes.new(item) }
+      end
+
+      # The snapshotted billing address (available after finalization).
+      def billing_address
+        @raw["billing_address"]
+      end
+
+      # The token for the hosted invoice page (available after finalization).
+      def invoice_link_token
+        @raw["invoice_link_token"]
+      end
+
+      # Whether to automatically send the invoice upon finalization.
+      def auto_send
+        @raw["auto_send"]
+      end
+
+      # When the invoice was last sent (Unix timestamp).
+      def last_sent_at
+        @raw["last_sent_at"]
+      end
+
+      # How many times the invoice has been sent.
+      def sent_count
+        @raw["sent_count"]
+      end
+
+      # The creation timestamp (Unix timestamp).
+      def created_at
+        @raw["created_at"]
+      end
+
+      # The line items associated with this invoice.
+      def lines
+        (@raw["lines"] || []).map { |item| ContactInvoiceLineAttributes.new(item) }
+      end
+
+      # The parallel taxes applied to this invoice.
+      def taxes
+        (@raw["taxes"] || []).map { |item| ContactInvoiceTaxAttributes.new(item) }
       end
 
     end
@@ -5394,6 +6446,38 @@ module Reservepay
         @real_client.add_contact(**args)
       end
 
+      # ## Add contact invoice
+      #
+      # Creates a new draft contact invoice. The invoice starts in `pending` state.
+      # Adjustments and supported taxes can be configured when the invoice is created.
+      # May raise WebFunction::BadRequestError with code NOT_FOUND - The contact was not found.
+      # May raise WebFunction::BadRequestError with code VALIDATION_ERROR - Validation failed for the provided attributes.
+      def add_contact_invoice(contact_id:, currency:, number: Undefined, due_date: Undefined, adjustments: Undefined, taxes: Undefined, auto_send: Undefined)
+        args = {}
+        args[:contact_id] = contact_id
+        args[:currency] = currency
+        args[:number] = number unless number.equal?(Undefined)
+        args[:due_date] = due_date unless due_date.equal?(Undefined)
+        args[:adjustments] = adjustments unless adjustments.equal?(Undefined)
+        args[:taxes] = taxes unless taxes.equal?(Undefined)
+        args[:auto_send] = auto_send unless auto_send.equal?(Undefined)
+        (v = @real_client.add_contact_invoice(**args)) && AddContactInvoiceResult.new(v)
+      end
+
+      # ## Add contact invoice line
+      #
+      # Adds a new line item to a pending contact invoice.
+      # May raise WebFunction::BadRequestError with code NOT_FOUND - The contact invoice was not found.
+      # May raise WebFunction::BadRequestError with code FORBIDDEN - The invoice is locked and cannot be modified.
+      def add_contact_invoice_line(invoice_id:, description:, quantity:, unit_price:)
+        args = {}
+        args[:invoice_id] = invoice_id
+        args[:description] = description
+        args[:quantity] = quantity
+        args[:unit_price] = unit_price
+        (v = @real_client.add_contact_invoice_line(**args)) && AddContactInvoiceLineResult.new(v)
+      end
+
       # ## Add a key person
       #
       # Add a key person to your business merchant account. Key people are individuals
@@ -5456,13 +6540,16 @@ module Reservepay
       # Create a new payment link that can be shared with customers to collect payments.
       # A payment link is a unique URL that redirects customers to a hosted checkout page.
       #
+      # By default the merchant sets the amount. Pass `amount_type: customer_entered` to let the customer enter it on the checkout page instead.
+      #
       # If no `installation_*` attributes are provided, the merchant's default link installation will be used.
       # If any `installation_*` attributes (like `installation_email_capture`) are provided,
       # a new one-off installation will be created for this payment link,
       # based on the merchant's default link installation attributes and the provided attributes.
-      def add_payment_link(amount:, currency:, interest_bearer: Undefined, description:, external_id: Undefined, expires_at: Undefined, single_use: Undefined, capture: Undefined, send_confirmation_email: Undefined, installation_name: Undefined, installation_payment_methods: Undefined, installation_email_capture: Undefined, installation_mobile_capture: Undefined, installation_address_capture: Undefined)
+      def add_payment_link(amount: Undefined, amount_type: Undefined, currency:, interest_bearer: Undefined, description:, external_id: Undefined, expires_at: Undefined, single_use: Undefined, capture: Undefined, send_confirmation_email: Undefined, installation_name: Undefined, installation_payment_methods: Undefined, installation_email_capture: Undefined, installation_mobile_capture: Undefined, installation_address_capture: Undefined)
         args = {}
-        args[:amount] = amount
+        args[:amount] = amount unless amount.equal?(Undefined)
+        args[:amount_type] = amount_type unless amount_type.equal?(Undefined)
         args[:currency] = currency
         args[:interest_bearer] = interest_bearer unless interest_bearer.equal?(Undefined)
         args[:description] = description
@@ -5760,6 +6847,16 @@ module Reservepay
         @real_client.disconnect_webhook(**args)
       end
 
+      # ## Duplicate contact invoice
+      #
+      # Creates a new pending copy of an existing contact invoice. The number and delivery history are cleared.
+      # May raise WebFunction::BadRequestError with code NOT_FOUND - The contact invoice was not found.
+      def duplicate_contact_invoice(invoice_id:)
+        args = {}
+        args[:invoice_id] = invoice_id
+        (v = @real_client.duplicate_contact_invoice(**args)) && DuplicateContactInvoiceResult.new(v)
+      end
+
       # ## Enable an SDK installation
       #
       # Re-enable a previously disabled SDK installation. Once enabled, the installation
@@ -5990,6 +7087,18 @@ module Reservepay
         TypedPage.new(@real_client.filter_topups(**args), TopupAttributes)
       end
 
+      # ## Finalize contact invoice
+      #
+      # Finalizes a pending contact invoice, transitioning its status to `due`.
+      # This action snapshots the billing address, generates a secure link, and locks the invoice.
+      # May raise WebFunction::BadRequestError with code NOT_FOUND - The contact invoice was not found.
+      # May raise WebFunction::BadRequestError with code VALIDATION_ERROR - Finalization failed (e.g., missing invoice number or amount below minimum).
+      def finalize_contact_invoice(invoice_id:)
+        args = {}
+        args[:invoice_id] = invoice_id
+        (v = @real_client.finalize_contact_invoice(**args)) && FinalizeContactInvoiceResult.new(v)
+      end
+
       # ## Find bank account
       #
       # Retrieves details about a specific bank account. The `bank_account_id` can be either the internal
@@ -6007,7 +7116,7 @@ module Reservepay
       #
       # Retrieve a batch by ID, including its current status, any prepare or processing error,
       # the preview download URL when prepare has completed, and the result download URL when
-      # processing has completed. `awaiting_authorization` is true when any payout in the batch is still requested.
+      # processing has completed. `awaiting_authorization` is true when any payout in the batch is still requested, and `authorization_status` says whether the batch's payouts are requested, approved or rejected.
       # May raise WebFunction::BadRequestError with code NOT_FOUND - The batch was not found.
       def find_batch(batch_id:)
         args = {}
@@ -6040,6 +7149,16 @@ module Reservepay
         args = {}
         args[:communication_delivery_id] = communication_delivery_id
         (v = @real_client.find_communication_delivery(**args)) && FindCommunicationDeliveryResult.new(v)
+      end
+
+      # ## Find contact invoice
+      #
+      # Retrieves a single contact invoice by its UID, including all line items and taxes.
+      # May raise WebFunction::BadRequestError with code NOT_FOUND - The contact invoice was not found.
+      def find_contact_invoice(invoice_id:)
+        args = {}
+        args[:invoice_id] = invoice_id
+        (v = @real_client.find_contact_invoice(**args)) && FindContactInvoiceResult.new(v)
       end
 
       # ## Find dispute
@@ -6376,7 +7495,7 @@ module Reservepay
       #
       # Returns a paginated list of batches for the authenticated merchant, newest first.
       # A caller only receives batch types their permissions allow.
-      # `awaiting_authorization` is true when any payout in the batch is still requested.
+      # `awaiting_authorization` is true when any payout in the batch is still requested, and `authorization_status` says whether the batch's payouts are requested, approved or rejected.
       #
       # Optionally filter by `type` to return only batches of that kind (for example `PAYMENT_LINK`).
       def list_batches(type: Undefined, per_page: Undefined, after: Undefined, before: Undefined)
@@ -6395,6 +7514,30 @@ module Reservepay
       # This endpoint requires authentication.
       def list_communication_channels
         (@real_client.list_communication_channels || []).map { |item| CommunicationChannelAttributes.new(item) }
+      end
+
+      # ## List contact invoices
+      #
+      # Lists all contact invoices for the current merchant, ordered by creation date (newest first).
+      def list_contact_invoices(per_page: Undefined, after: Undefined, before: Undefined)
+        args = {}
+        args[:per_page] = per_page unless per_page.equal?(Undefined)
+        args[:after] = after unless after.equal?(Undefined)
+        args[:before] = before unless before.equal?(Undefined)
+        TypedPage.new(@real_client.list_contact_invoices(**args), nil)
+      end
+
+      # ## List contact invoices by contact
+      #
+      # Lists all contact invoices for a specific contact, ordered by creation date (newest first).
+      # May raise WebFunction::BadRequestError with code NOT_FOUND - The contact was not found.
+      def list_contact_invoices_by_contact(contact_id:, per_page: Undefined, after: Undefined, before: Undefined)
+        args = {}
+        args[:contact_id] = contact_id
+        args[:per_page] = per_page unless per_page.equal?(Undefined)
+        args[:after] = after unless after.equal?(Undefined)
+        args[:before] = before unless before.equal?(Undefined)
+        TypedPage.new(@real_client.list_contact_invoices_by_contact(**args), nil)
       end
 
       # ## List contacts
@@ -6933,6 +8076,29 @@ module Reservepay
         @real_client.remove_contact(**args)
       end
 
+      # ## Remove contact invoice
+      #
+      # Deletes a pending contact invoice. If the invoice is not in `pending` state, it cannot be deleted.
+      # May raise WebFunction::BadRequestError with code NOT_FOUND - The contact invoice was not found.
+      # May raise WebFunction::BadRequestError with code FORBIDDEN - The contact invoice is not in pending state and cannot be deleted.
+      def remove_contact_invoice(invoice_id:)
+        args = {}
+        args[:invoice_id] = invoice_id
+        @real_client.remove_contact_invoice(**args)
+      end
+
+      # ## Remove contact invoice line
+      #
+      # Removes a line item from a pending contact invoice.
+      # May raise WebFunction::BadRequestError with code NOT_FOUND - The contact invoice or line item was not found.
+      # May raise WebFunction::BadRequestError with code FORBIDDEN - The invoice is locked and cannot be modified.
+      def remove_contact_invoice_line(invoice_id:, invoice_line_id:)
+        args = {}
+        args[:invoice_id] = invoice_id
+        args[:invoice_line_id] = invoice_line_id
+        (v = @real_client.remove_contact_invoice_line(**args)) && RemoveContactInvoiceLineResult.new(v)
+      end
+
       # ## Remove from metadata set
       #
       # Removes an item from a metadata set. A metadata set is an array of unique values. This endpoint
@@ -7062,6 +8228,26 @@ module Reservepay
         @real_client.remove_terminal(**args)
       end
 
+      # ## Request a communication channel
+      #
+      # Requests a custom email sender for this merchant. The channel starts with status
+      # `pending_setup` and cannot send until Reservepay confirms the setup. Once confirmed,
+      # it is active alongside the default Reservepay sender, and either can be used to send.
+      #
+      # A merchant has one custom email sender. Once it is requested, the address can only
+      # be changed through support, including while the channel is `pending_setup`.
+      #
+      # Only email senders can be requested. SMS channels are set up through support.
+      #
+      # Only live merchants can request a custom email sender. Test merchants send with
+      # the Reservepay default sender.
+      # May raise WebFunction::BadRequestError with code NOT_ALLOWED - Custom email senders can only be requested by live merchants. This error occurs when the authenticated merchant is a test merchant.
+      def request_communication_channel(email:)
+        args = {}
+        args[:email] = email
+        (v = @real_client.request_communication_channel(**args)) && RequestCommunicationChannelResult.new(v)
+      end
+
       # ## Request a payment
       #
       # Start a card payment directly from your server without requiring customer
@@ -7097,6 +8283,17 @@ module Reservepay
         args[:customer_name] = customer_name unless customer_name.equal?(Undefined)
         args[:save_card] = save_card unless save_card.equal?(Undefined)
         @real_client.request_payment(**args)
+      end
+
+      # ## Resend contact invoice
+      #
+      # Manually triggers a resend of the contact invoice. This updates the `sent_count` and `last_sent_at` timestamp.
+      # May raise WebFunction::BadRequestError with code NOT_FOUND - The contact invoice was not found.
+      # May raise WebFunction::BadRequestError with code FORBIDDEN - Only finalized (due) or paid invoices can be sent.
+      def resend_contact_invoice(invoice_id:)
+        args = {}
+        args[:invoice_id] = invoice_id
+        (v = @real_client.resend_contact_invoice(**args)) && ResendContactInvoiceResult.new(v)
       end
 
       # ## Reset a terminal
@@ -7563,7 +8760,7 @@ module Reservepay
       # May raise WebFunction::BadRequestError with code NOT_FOUND - No contact found with the provided recipient_id, the bank account does not exist or does not belong to the contact, or the payout method is not configured for this merchant.
       # May raise WebFunction::BadRequestError with code INVALID_OPERATION - The contact does not have a primary bank account. Please specify a bank_account_id.
       # May raise WebFunction::BadRequestError with code INSUFFICIENT_BALANCE - The merchant does not have sufficient balance to complete this payout. The requested amount exceeds the available balance in the merchant's account.
-      # May raise WebFunction::BadRequestError with code INVALID_MOBILE_NUMBER - The mobile number must be a valid local number (e.g. 0812223333) or E.164 number (e.g. +66812223333).
+      # May raise WebFunction::BadRequestError with code INVALID_MOBILE_NUMBER - The mobile number is invalid. It must contain digits, and be a valid local number (e.g. 0812223333) or E.164 number (e.g. +66812223333).
       # May raise WebFunction::BadRequestError with code INVALID_NATIONAL_ID - The national ID must be exactly 13 digits.
       # May raise WebFunction::BadRequestError with code INVALID_AMOUNT - The payout amount exceeds the merchant or payout method limits.
       # May raise WebFunction::BadRequestError with code PAYOUTS_BLOCKED - Payouts are currently blocked for this merchant.
@@ -7724,12 +8921,13 @@ module Reservepay
       # hosted payment page.
       # May raise WebFunction::BadRequestError with code NOT_FOUND - The installation could not be found with the provided ID.
       # May raise WebFunction::BadRequestError with code NOT_ENABLED - This installation is currently disabled.
-      def start_checkout(installation_id:, amount:, currency:, interest_bearer: Undefined, return_url:, external_id: Undefined, customer_id: Undefined, customer_email: Undefined, customer_mobile: Undefined, customer_name: Undefined)
+      def start_checkout(installation_id:, amount:, currency:, interest_bearer: Undefined, capture: Undefined, return_url:, external_id: Undefined, customer_id: Undefined, customer_email: Undefined, customer_mobile: Undefined, customer_name: Undefined)
         args = {}
         args[:installation_id] = installation_id
         args[:amount] = amount
         args[:currency] = currency
         args[:interest_bearer] = interest_bearer unless interest_bearer.equal?(Undefined)
+        args[:capture] = capture unless capture.equal?(Undefined)
         args[:return_url] = return_url
         args[:external_id] = external_id unless external_id.equal?(Undefined)
         args[:customer_id] = customer_id unless customer_id.equal?(Undefined)
@@ -8015,6 +9213,40 @@ module Reservepay
         @real_client.update_contact(**args)
       end
 
+      # ## Update contact invoice
+      #
+      # Updates the header attributes of a pending contact invoice.
+      # If the invoice is already finalized (status is not `pending`), this service will raise an error.
+      # May raise WebFunction::BadRequestError with code NOT_FOUND - The contact invoice was not found.
+      # May raise WebFunction::BadRequestError with code FORBIDDEN - The contact invoice is not in pending state and cannot be modified.
+      # May raise WebFunction::BadRequestError with code VALIDATION_ERROR - Validation failed for the provided attributes.
+      def update_contact_invoice(invoice_id:, currency: Undefined, number: Undefined, due_date: Undefined, adjustments: Undefined, taxes: Undefined, auto_send: Undefined)
+        args = {}
+        args[:invoice_id] = invoice_id
+        args[:currency] = currency unless currency.equal?(Undefined)
+        args[:number] = number unless number.equal?(Undefined)
+        args[:due_date] = due_date unless due_date.equal?(Undefined)
+        args[:adjustments] = adjustments unless adjustments.equal?(Undefined)
+        args[:taxes] = taxes unless taxes.equal?(Undefined)
+        args[:auto_send] = auto_send unless auto_send.equal?(Undefined)
+        (v = @real_client.update_contact_invoice(**args)) && UpdateContactInvoiceResult.new(v)
+      end
+
+      # ## Update contact invoice line
+      #
+      # Updates an existing line item in a pending contact invoice.
+      # May raise WebFunction::BadRequestError with code NOT_FOUND - The contact invoice or line item was not found.
+      # May raise WebFunction::BadRequestError with code FORBIDDEN - The invoice is locked and cannot be modified.
+      def update_contact_invoice_line(invoice_id:, invoice_line_id:, description: Undefined, quantity: Undefined, unit_price: Undefined)
+        args = {}
+        args[:invoice_id] = invoice_id
+        args[:invoice_line_id] = invoice_line_id
+        args[:description] = description unless description.equal?(Undefined)
+        args[:quantity] = quantity unless quantity.equal?(Undefined)
+        args[:unit_price] = unit_price unless unit_price.equal?(Undefined)
+        (v = @real_client.update_contact_invoice_line(**args)) && UpdateContactInvoiceLineResult.new(v)
+      end
+
       # ## Update individual details
       #
       # Updates personal and contact information for an individual merchant account during the onboarding process.
@@ -8084,15 +9316,23 @@ module Reservepay
 
       # ## Update an API key
       #
-      # Update the name of an existing API key for your merchant account. This allows you to change the descriptive
-      # name that helps identify the key's purpose.
+      # Update the name and, optionally, the IP allowlist of an existing API key for your merchant account.
+      # The name is a descriptive label that helps identify the key's purpose.
       #
-      # The key's actual value and functionality remain unchanged - only the display name is modified.
+      # The key's actual value and permissions remain unchanged. If you supply `ip_allowlist`, it replaces the
+      # key's current list of allowed IPv4 CIDR ranges, so you can use it to add, edit or remove ranges. Send an
+      # empty array to remove the restriction entirely. If you omit `ip_allowlist`, the current list is left
+      # untouched. Once a key has an allowlist, requests made with it from any other IP address are rejected.
+      #
+      # Changing `ip_allowlist` is a sensitive operation and requires an authenticated user session. Requests authenticated with an API key can still rename a key, but are rejected with
+      # `FORBIDDEN` if they supply `ip_allowlist`.
       # May raise WebFunction::BadRequestError with code NOT_FOUND - This error occurs when no active API key with the provided ID exists in your merchant account.
-      def update_key(key_id:, name:)
+      # May raise WebFunction::BadRequestError with code FORBIDDEN - This error occurs when `ip_allowlist` is supplied on a request authenticated with an API key rather than a user session.
+      def update_key(key_id:, name:, ip_allowlist: Undefined)
         args = {}
         args[:key_id] = key_id
         args[:name] = name
+        args[:ip_allowlist] = ip_allowlist unless ip_allowlist.equal?(Undefined)
         @real_client.update_key(**args)
       end
 

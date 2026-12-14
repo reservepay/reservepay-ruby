@@ -18,6 +18,8 @@ module Reservepay
 
       def name: () -> String
       def display_name: () -> String
+      def min_amount: () -> (Integer | Float | nil)
+      def max_amount: () -> (Integer | Float | nil)
     end
 
     class PaymentMethodAttributes
