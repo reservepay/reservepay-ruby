@@ -8945,7 +8945,7 @@ module Reservepay
       #
       # It returns true if the notification was sent.
       # May raise WebFunction::BadRequestError with code NOT_FOUND - The terminal could not be found.
-      # May raise WebFunction::BadRequestError with code INVALID_ARGUMENT - The payment method is not allowed or the amount is invalid.
+      # May raise WebFunction::BadRequestError with code INVALID_ARGUMENT - The payment method or capture value is not allowed, or the amount is invalid.
       # May raise WebFunction::BadRequestError with code NO_INSTALLATION - The terminal is not properly configured with an installation.
       # May raise WebFunction::BadRequestError with code NOT_ENABLED - This installation is currently disabled.
       def start_payment_on_terminal(external_id: Undefined, terminal_id:, amount:, currency:, payment_method:, capture: Undefined)

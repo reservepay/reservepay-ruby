@@ -93,6 +93,16 @@ module Reservepay
         @raw["required_fields"]
       end
 
+      # The lowest payment amount, in the smallest currency unit, that the merchant accepts with this payment method. `null` when there is no minimum. `select-payment-method` rejects a lower amount, so disable the payment method when the payment amount is below it.
+      def min_amount
+        @raw["min_amount"]
+      end
+
+      # The highest payment amount, in the smallest currency unit, that the merchant accepts with this payment method. `null` when there is no maximum. `select-payment-method` rejects a higher amount, so disable the payment method when the payment amount is above it.
+      def max_amount
+        @raw["max_amount"]
+      end
+
       # The banks offering installment plans for this payment method and interest bearer, each with the payment amount range its plans accept. Always empty for payment methods that are not installments.
       def banks
         (@raw["banks"] || []).map { |item| BankAttributes.new(item) }
@@ -273,6 +283,11 @@ module Reservepay
       # Whether the terminal is in kiosk mode.
       def terminal_kiosk_mode
         @raw["terminal_kiosk_mode"]
+      end
+
+      # Which ways of taking Card Present payments the terminal should offer. `capture` authorizes and captures the payment at once: pass `capture` as true to `initiate-payment-flow`. `authorize` only holds the funds, to be captured later with `capture-payment`: pass `capture` as false. Empty when Card Present is not available on the installation.
+      def terminal_capabilities
+        @raw["terminal_capabilities"]
       end
 
     end

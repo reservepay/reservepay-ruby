@@ -150,6 +150,16 @@ module Reservepay
         @raw["required_fields"]
       end
 
+      # The lowest payment amount, in the smallest currency unit, that the merchant accepts with this payment method. `null` when there is no minimum. `select-payment-method` rejects a lower amount, so disable the payment method when the payment amount is below it.
+      def min_amount
+        @raw["min_amount"]
+      end
+
+      # The highest payment amount, in the smallest currency unit, that the merchant accepts with this payment method. `null` when there is no maximum. `select-payment-method` rejects a higher amount, so disable the payment method when the payment amount is above it.
+      def max_amount
+        @raw["max_amount"]
+      end
+
       # The banks offering installment plans for this payment method and interest bearer, each with the payment amount range its plans accept. Always empty for payment methods that are not installments.
       def banks
         (@raw["banks"] || []).map { |item| BankAttributes.new(item) }
@@ -752,6 +762,7 @@ module Reservepay
       # May raise WebFunction::BadRequestError with code TOKEN_ALREADY_USED - This single-use token has already been used to create a payment session. Each single-use token can only be used once. Request a new token from `tokenize-card`.
       # May raise WebFunction::BadRequestError with code NOT_ENABLED - This installation is currently disabled.
       # May raise WebFunction::BadRequestError with code INSTALLMENT_NOT_ELIGIBLE - The installment plan you provided is not eligible for this payment, for example because the card, amount, or interest bearer does not match the plan, or the plan is no longer offered.
+      # May raise WebFunction::BadRequestError with code CARD_SCHEME_NOT_ALLOWED - The card scheme of the provided token is not allowed for this payment method.
       def select_payment_method(merchant_id:, installation_id:, installment_plan_id: Undefined, amount:, currency:, payment_method:, token: Undefined, customer_email: Undefined, customer_mobile: Undefined, customer_name: Undefined, customer_language: Undefined, interest_bearer: Undefined, street_address_1: Undefined, street_address_2: Undefined, postal_code: Undefined, city: Undefined, state: Undefined, country: Undefined)
         args = {}
         args[:merchant_id] = merchant_id

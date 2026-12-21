@@ -31,6 +31,8 @@ module Reservepay
       def category: () -> String
       def requires_address: () -> bool
       def required_fields: () -> Array[String]
+      def min_amount: () -> (Integer | Float | nil)
+      def max_amount: () -> (Integer | Float | nil)
       def banks: () -> Array[BankAttributes]
     end
 
@@ -71,6 +73,7 @@ module Reservepay
       def terminal_name: () -> String
       def terminal_branch_name: () -> String
       def terminal_kiosk_mode: () -> bool
+      def terminal_capabilities: () -> (Array["capture" | "authorize"])
     end
 
     Undefined: untyped
